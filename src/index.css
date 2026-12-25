@@ -1,14 +1,48 @@
-/* .hero is always dark, so it repeats these to work them out for its own colour scheme. */
-:root, .hero {
-  --floor: light-dark(#f1f3f7, #121419);
-  --surface: light-dark(#ffffff, #1d2027);
+/* Themes. Each has light (-l) and dark (-d) colours, plus a dark panel used in both. */
+:root, [data-theme='classic'] {
+  --floor-l: #f1f3f7; --surface-l: #ffffff; --muted-l: #58606c; --line-l: #dce0e7; --accent-l: #d62839;
+  --floor-d: #121419; --surface-d: #1d2027; --muted-d: #a6adb9; --line-d: #333843; --accent-d: #f0606d;
+  --panel: #22262f;
+}
+[data-theme='ocean'] {
+  --floor-l: #e6f2f8; --surface-l: #ffffff; --muted-l: #4b6270; --line-l: #cbdfe9; --accent-l: #0a7388;
+  --floor-d: #0b1720; --surface-d: #13232f; --muted-d: #9db4c2; --line-d: #27404f; --accent-d: #45c7de;
+  --panel: #0e3350;
+}
+[data-theme='forest'] {
+  --floor-l: #ebf4ea; --surface-l: #ffffff; --muted-l: #53635a; --line-l: #d1e0d1; --accent-l: #23783c;
+  --floor-d: #0f1711; --surface-d: #1a251d; --muted-d: #a5b7a9; --line-d: #2f4034; --accent-d: #6ccb84;
+  --panel: #0f2e1e;
+}
+[data-theme='sunset'] {
+  --floor-l: #fdf0e6; --surface-l: #ffffff; --muted-l: #6f5a50; --line-l: #f0dbcb; --accent-l: #c2410c;
+  --floor-d: #1b1210; --surface-d: #291c19; --muted-d: #c3aea4; --line-d: #46322c; --accent-d: #ff9a62;
+  --panel: #4d2414;
+}
+[data-theme='grape'] {
+  --floor-l: #f1ecfb; --surface-l: #ffffff; --muted-l: #5f5872; --line-l: #ded5f0; --accent-l: #6b3cc7;
+  --floor-d: #15111f; --surface-d: #211b30; --muted-d: #b2a9c6; --line-d: #3a3150; --accent-d: #b99af5;
+  --panel: #33245c;
+}
+[data-theme='berry'] {
+  --floor-l: #fceef3; --surface-l: #ffffff; --muted-l: #6e5761; --line-l: #f1d7e1; --accent-l: #be185d;
+  --floor-d: #1b1116; --surface-d: #2a1b22; --muted-d: #c4abb5; --line-d: #47303a; --accent-d: #f783ac;
+  --panel: #4d1935;
+}
+
+/* The colours in use. .hero is always dark and swatches show other themes, so they work out their own. */
+:root, .hero, .swatch {
+  --floor: light-dark(var(--floor-l), var(--floor-d));
+  --surface: light-dark(var(--surface-l), var(--surface-d));
   --ink: light-dark(#1a1d22, #f2f3f5);
-  --muted: light-dark(#58606c, #a6adb9);
-  --line: light-dark(#dce0e7, #333843);
+  --muted: light-dark(var(--muted-l), var(--muted-d));
+  --line: light-dark(var(--line-l), var(--line-d));
+  --accent: light-dark(var(--accent-l), var(--accent-d));
+  --picked: light-dark(var(--panel), #f2f3f5);
   --steel: light-dark(#7b8491, #7d8695);
   --focus: light-dark(#1f5fbf, #7fb0f7);
 
-  /* Plate colours follow real competition plates: red is the heaviest. */
+  /* Plate colours follow real competition plates, so they are the same in every theme: red is the heaviest. */
   --heavy: light-dark(#d62839, #f0606d);
   --medium: light-dark(#1f5fbf, #5c98f0);
   --light: light-dark(#efb413, #f4c63d);
@@ -51,7 +85,7 @@ h2 { font-size: 1.75rem; }
 }
 
 /* Header, with the navigation as a tab bar within thumb reach on phones */
-.topbar { padding: 1rem 1rem 0; }
+.topbar { display: flex; align-items: center; justify-content: space-between; padding: 0.5rem 1rem 0; }
 .brand { font-size: 1.375rem; }
 .nav {
   position: fixed;
@@ -86,7 +120,52 @@ h2 { font-size: 1.75rem; }
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.nav a[aria-current] .nav-icon { stroke: var(--heavy); }
+.nav a[aria-current] .nav-icon { stroke: var(--accent); }
+
+/* Theme picker */
+.theme-button {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  background: none;
+  border: 0;
+  border-radius: 0.5rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.theme-button:hover { color: var(--ink); }
+.themes {
+  position: absolute;
+  inset: 3.5rem 1rem auto auto;
+  width: min(20rem, 100vw - 2rem);
+  margin: 0;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 0.5rem 2rem rgb(0 0 0 / 0.25);
+  color: var(--ink);
+}
+.themes fieldset { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+.themes legend { margin-bottom: 0.625rem; padding: 0; font-weight: 600; }
+.themes p { margin-top: 0.75rem; color: var(--muted); font-size: 0.9375rem; }
+.theme {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.375rem;
+  padding: 0.625rem 0.25rem;
+  border: 2px solid var(--line);
+  border-radius: 0.625rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.theme:hover { border-color: var(--steel); }
+.theme:has(:checked) { border-color: var(--ink); }
+.theme:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.swatch { width: 2.25rem; height: 2.25rem; border-radius: 50%; background: linear-gradient(135deg, var(--panel) 50%, var(--accent) 50%); }
 
 main { max-width: 70rem; margin: 0 auto; padding: 1.25rem 1rem calc(var(--tabs) + 2rem); }
 .intro { margin-top: 0.5rem; color: var(--muted); }
@@ -122,7 +201,6 @@ main { max-width: 70rem; margin: 0 auto; padding: 1.25rem 1rem calc(var(--tabs) 
 .hero {
   color-scheme: dark;
   padding: 1.25rem;
-  --panel: #22262f;
   background: var(--panel);
   border-radius: var(--radius);
   color: var(--ink);
@@ -158,9 +236,9 @@ main { max-width: 70rem; margin: 0 auto; padding: 1.25rem 1rem calc(var(--tabs) 
   border-radius: 0.625rem;
 }
 .week button:hover { border-color: var(--steel); }
-.week button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--floor); }
+.week button[aria-pressed='true'] { --accent: light-dark(var(--accent-d), var(--accent-l)); background: var(--picked); border-color: var(--picked); color: var(--floor); }
 .week-day { font-family: var(--display); font-size: 1.25rem; font-weight: 600; line-height: 1.2; }
-.is-today .week-day { text-decoration: underline 3px var(--heavy); text-underline-offset: 0.1875rem; }
+.is-today .week-day { text-decoration: underline 3px var(--accent); text-underline-offset: 0.1875rem; }
 .week-kind { font-size: 0.8125rem; line-height: 1.5; }
 .week progress {
   appearance: none;
@@ -294,7 +372,7 @@ main { max-width: 70rem; margin: 0 auto; padding: 1.25rem 1rem calc(var(--tabs) 
   font-weight: 500;
 }
 .filters button:hover { border-color: var(--steel); }
-.filters button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--floor); }
+.filters button[aria-pressed='true'] { background: var(--picked); border-color: var(--picked); color: var(--floor); }
 .groups { columns: 28rem 2; column-gap: 2rem; }
 .group { break-inside: avoid; padding-top: 1.25rem; }
 .group h2 { margin-bottom: 0.625rem; }
@@ -324,17 +402,18 @@ main { max-width: 70rem; margin: 0 auto; padding: 1.25rem 1rem calc(var(--tabs) 
     z-index: 2;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    gap: 2rem;
     height: 4rem;
     padding: 0 max(1rem, (100% - 68rem) / 2);
     background: var(--floor);
     border-bottom: 1px solid var(--line);
   }
-  .brand { font-size: 1.625rem; }
+  .brand { margin-right: auto; font-size: 1.625rem; }
   .nav { position: static; display: flex; gap: 2rem; height: 100%; padding: 0; background: none; border: 0; }
   .nav a { flex-direction: row; gap: 0.5rem; border-block: 4px solid transparent; font-size: 1rem; }
   .nav a:hover { color: var(--ink); }
-  .nav a[aria-current] { border-bottom-color: var(--heavy); }
+  .nav a[aria-current] { border-bottom-color: var(--accent); }
+  .themes { position: fixed; inset: 4.25rem max(1rem, (100% - 68rem) / 2) auto auto; }
   main { padding-block: 2rem 4rem; }
   .filters { top: 4rem; gap: 0.375rem; }
   .filters button { flex-grow: 0; min-width: 4.5rem; padding: 0 0.75rem; font-size: 0.9375rem; }

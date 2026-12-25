@@ -7,6 +7,10 @@ import '@fontsource/barlow-condensed/latin-600.css'
 import '@fontsource/barlow-condensed/latin-700.css'
 import './index.css'
 import App from './App.tsx'
+import { applyTheme, loadTheme } from './data/themes'
+
+// Before the first paint, so the page never flashes the default colours.
+applyTheme(loadTheme())
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

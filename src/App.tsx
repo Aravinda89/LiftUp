@@ -1,5 +1,6 @@
 import { useEffect, useState, type ComponentType } from 'react'
 import { NavIcon, type NavIconName } from './components/NavIcon'
+import { ThemePicker } from './components/ThemePicker'
 import { ExercisesScreen } from './screens/ExercisesScreen'
 import { PlanScreen } from './screens/PlanScreen'
 import { RulesScreen } from './screens/RulesScreen'
@@ -40,6 +41,7 @@ export default function App() {
             </a>
           ))}
         </nav>
+        <ThemePicker />
       </header>
       <main>
         <active.Screen />
