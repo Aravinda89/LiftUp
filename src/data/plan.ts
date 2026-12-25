@@ -1,31 +1,57 @@
-import { EXERCISES, type ExerciseId } from './exercises'
+import type { ExerciseId } from './exercises'
 
 export interface Session {
   name: string
+  /** One word for the week strip. */
+  short: string
   focus: string
+  /** Lifting is counted in sets and cardio in minutes. */
+  unit: 'sets' | 'minutes'
   exercises: ExerciseId[]
 }
 
 const SESSIONS = {
   upperA: {
     name: 'Upper body A',
+    short: 'Upper',
     focus: 'Chest, back, shoulders, triceps and biceps',
+    unit: 'sets',
     exercises: ['benchPress', 'row', 'overheadPress', 'pullUp', 'lateralRaise', 'overheadExtension', 'inclineCurl'],
   },
   lowerA: {
     name: 'Lower body A',
+    short: 'Lower',
     focus: 'Legs and abs',
+    unit: 'sets',
     exercises: ['squat', 'romanianDeadlift', 'legCurl', 'calfRaise', 'cableCrunch'],
+  },
+  easyCardio: {
+    name: 'Easy cardio',
+    short: 'Cardio',
+    focus: 'Builds fitness and helps you recover',
+    unit: 'minutes',
+    exercises: ['steadyCardio'],
   },
   upperB: {
     name: 'Upper body B',
+    short: 'Upper',
     focus: 'Chest, back, shoulders, triceps and biceps',
+    unit: 'sets',
     exercises: ['benchPress', 'pullUp', 'inclinePress', 'row', 'chestFly', 'rearDeltFly', 'pushdown', 'hammerCurl'],
   },
   lowerB: {
     name: 'Lower body B',
+    short: 'Lower',
     focus: 'Legs and abs',
+    unit: 'sets',
     exercises: ['squat', 'romanianDeadlift', 'legCurl', 'calfRaise', 'hangingLegRaise'],
+  },
+  intervals: {
+    name: 'Interval cardio',
+    short: 'Cardio',
+    focus: 'Short hard efforts with easy breaks',
+    unit: 'minutes',
+    exercises: ['warmUp', 'intervals', 'coolDown'],
   },
 } satisfies Record<string, Session>
 
@@ -37,10 +63,10 @@ export interface Day {
 export const WEEK: Day[] = [
   { name: 'Monday', session: SESSIONS.upperA },
   { name: 'Tuesday', session: SESSIONS.lowerA },
-  { name: 'Wednesday' },
+  { name: 'Wednesday', session: SESSIONS.easyCardio },
   { name: 'Thursday', session: SESSIONS.upperB },
   { name: 'Friday', session: SESSIONS.lowerB },
-  { name: 'Saturday' },
+  { name: 'Saturday', session: SESSIONS.intervals },
   { name: 'Sunday' },
 ]
 
@@ -55,6 +81,3 @@ export function nextTrainingDay(from: number): number {
   }
   throw new Error('The weekly plan has no training days')
 }
-
-export const totalSets = (session: Session) =>
-  session.exercises.reduce((sum, id) => sum + EXERCISES[id].sets, 0)

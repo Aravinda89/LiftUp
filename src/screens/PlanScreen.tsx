@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import { ExerciseRow } from '../components/ExerciseRow'
-import { Plates } from '../components/Plates'
+import { Meter } from '../components/Meter'
 import { SetButtons } from '../components/SetButtons'
-import { EXERCISES, loadFor } from '../data/exercises'
-import { nextTrainingDay, totalSets, WEEK, weekIndex, type Session } from '../data/plan'
-import { countDone, dateKey, loadWeek, saveWeek, type DayProgress } from '../data/progress'
+import { EXERCISES } from '../data/exercises'
+import { nextTrainingDay, WEEK, weekIndex, type Session } from '../data/plan'
+import { dateKey, loadWeek, measure, saveWeek, type DayProgress } from '../data/progress'
 
 /** Today's date, refreshed when someone returns to a page they left open overnight. */
 function useToday() {
@@ -20,14 +20,6 @@ function useToday() {
   return today
 }
 
-const platesFor = (session: Session, progress: DayProgress) =>
-  session.exercises.flatMap((id) =>
-    Array.from({ length: EXERCISES[id].sets }, (_, i) => ({
-      load: loadFor(EXERCISES[id]),
-      done: i < (progress[id] ?? 0),
-    })),
-  )
-
 export function PlanScreen() {
   const today = useToday()
   return <WeekView key={dateKey(today)} today={today} />
@@ -41,7 +33,6 @@ function WeekView({ today }: { today: Date }) {
 
   const { name, session } = WEEK[selected]
   const progress = week[selected]
-  const done = countDone(progress)
   const nextIndex = nextTrainingDay(selected)
   const next = WEEK[nextIndex]
 
@@ -62,13 +53,12 @@ function WeekView({ today }: { today: Date }) {
       <div className="plan-side">
         <div className="week" role="group" aria-label="Choose a day">
           {WEEK.map((day, index) => {
-            const sets = day.session ? totalSets(day.session) : 0
-            const setsDone = countDone(week[index])
+            const { done, total } = day.session ? measure(day.session, week[index]) : { done: 0, total: 0 }
             const label = [
               day.name,
               index === todayIndex && 'today',
               day.session?.name ?? 'rest day',
-              setsDone > 0 && `${setsDone} of ${sets} sets done`,
+              done > 0 && `${done} of ${total} ${day.session?.unit} done`,
             ]
             return (
               <button
@@ -80,8 +70,8 @@ function WeekView({ today }: { today: Date }) {
                 onClick={() => select(index)}
               >
                 <span className="week-day">{day.name.slice(0, 3)}</span>
-                <span className="week-kind">{day.session?.name.split(' ')[0] ?? 'Rest'}</span>
-                {day.session && <progress value={setsDone} max={sets} aria-hidden="true" />}
+                <span className="week-kind">{day.session?.short ?? 'Rest'}</span>
+                {day.session && <progress value={done} max={total} aria-hidden="true" />}
               </button>
             )
           })}
@@ -93,20 +83,28 @@ function WeekView({ today }: { today: Date }) {
             <>
               <h1>{session.name}</h1>
               <p>{session.focus}</p>
-              <Plates plates={platesFor(session, progress)} />
+              <Meter
+                items={session.exercises.map((id) => ({ exercise: EXERCISES[id], done: progress[id] ?? 0 }))}
+                detailed
+              />
               <div className="hero-foot">
                 <p aria-live="polite">
-                  <SessionStatus done={done} total={totalSets(session)} next={`${next.session?.name} on ${next.name}`} />
+                  <SessionStatus
+                    session={session}
+                    progress={progress}
+                    next={`${next.session?.name} on ${next.name}`}
+                  />
                 </p>
-                {done > 0 && (
+                {measure(session, progress).done > 0 ? (
                   <button type="button" onClick={() => update({}, progress)}>
                     Clear
                   </button>
-                )}
-                {done === 0 && cleared && (
-                  <button type="button" onClick={() => update(cleared)}>
-                    Undo clear
-                  </button>
+                ) : (
+                  cleared && (
+                    <button type="button" onClick={() => update(cleared)}>
+                      Undo clear
+                    </button>
+                  )
                 )}
               </div>
             </>
@@ -150,8 +148,10 @@ function WeekView({ today }: { today: Date }) {
   )
 }
 
-function SessionStatus({ done, total, next }: { done: number; total: number; next: string }) {
-  if (done === 0) return <>{total} sets. Tap a plate after each.</>
+function SessionStatus({ session, progress, next }: { session: Session; progress: DayProgress; next: string }) {
+  const { done, total } = measure(session, progress)
   if (done === total) return <><strong>Workout done.</strong> Next up is {next}.</>
-  return <><strong>{done}</strong> of {total} sets done</>
+  if (done > 0) return <><strong>{done}</strong> of {total} {session.unit} done</>
+  if (session.unit === 'sets') return <>{total} sets. Tap a plate after each.</>
+  return <>{total} minutes. Tap as you go.</>
 }

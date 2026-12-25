@@ -1,18 +1,19 @@
 import { useState } from 'react'
 import { ExerciseRow } from '../components/ExerciseRow'
-import { Plates } from '../components/Plates'
-import { exercisesFor, loadFor, MUSCLES, type Exercise, type Muscle } from '../data/exercises'
+import { Meter } from '../components/Meter'
+import { CARDIO, liftsFor, MUSCLES } from '../data/exercises'
 
-const FILTERS = ['All', ...MUSCLES] as const
-
-const platesFor = (exercise: Exercise) =>
-  Array.from({ length: exercise.sets }, () => ({ load: loadFor(exercise), done: true }))
+const GROUPS = [
+  ...MUSCLES.map((muscle) => ({ name: muscle as string, exercises: liftsFor(muscle) })),
+  { name: 'Cardio', exercises: CARDIO },
+]
+const FILTERS = ['All', ...GROUPS.map(({ name }) => name)]
 
 export function ExercisesScreen() {
-  const [filter, setFilter] = useState<'All' | Muscle>('All')
-  const shown = filter === 'All' ? MUSCLES : [filter]
+  const [filter, setFilter] = useState('All')
+  const shown = filter === 'All' ? GROUPS : GROUPS.filter(({ name }) => name === filter)
 
-  const choose = (next: 'All' | Muscle) => {
+  const choose = (next: string) => {
     setFilter(next)
     window.scrollTo(0, 0)
   }
@@ -20,8 +21,12 @@ export function ExercisesScreen() {
   return (
     <>
       <h1>Exercises</h1>
-      <p className="intro">One plate for each set. Bigger plates mean heavier weights.</p>
-      <div className="filters" role="group" aria-label="Filter by muscle">
+      <p className="intro">
+        {filter === 'Cardio'
+          ? 'Pick whichever you enjoy. Taller peaks mean harder effort.'
+          : 'One plate for each set. Bigger plates mean heavier weights.'}
+      </p>
+      <div className="filters" role="group" aria-label="Filter by muscle or cardio">
         {FILTERS.map((name) => (
           <button key={name} type="button" aria-pressed={filter === name} onClick={() => choose(name)}>
             {name}
@@ -29,13 +34,13 @@ export function ExercisesScreen() {
         ))}
       </div>
       <div className="groups">
-        {shown.map((muscle) => (
-          <section key={muscle} className="group">
-            <h2>{muscle}</h2>
+        {shown.map(({ name, exercises }) => (
+          <section key={name} className="group">
+            <h2>{name}</h2>
             <ul className="exercises">
-              {exercisesFor(muscle).map((exercise) => (
+              {exercises.map((exercise) => (
                 <ExerciseRow key={exercise.name} exercise={exercise}>
-                  <Plates plates={platesFor(exercise)} />
+                  <Meter items={[{ exercise, done: exercise.sets }]} />
                 </ExerciseRow>
               ))}
             </ul>

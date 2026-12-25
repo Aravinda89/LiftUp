@@ -1,4 +1,4 @@
-import { EXERCISES, type ExerciseId } from './exercises'
+import { EXERCISES, isCardio, type ExerciseId } from './exercises'
 import { WEEK, weekIndex, type Session } from './plan'
 
 const STORAGE_KEY = 'liftup:week'
@@ -12,8 +12,18 @@ export const dateKey = (date: Date) =>
 const mondayOf = (date: Date) =>
   dateKey(new Date(date.getFullYear(), date.getMonth(), date.getDate() - weekIndex(date)))
 
-export const countDone = (progress: DayProgress) =>
-  Object.values(progress).reduce((sum, sets) => sum + sets, 0)
+/** How much of a session is finished, in its own unit: sets of lifting or minutes of cardio. */
+export function measure(session: Session, progress: DayProgress) {
+  let done = 0
+  let total = 0
+  for (const id of session.exercises) {
+    const exercise = EXERCISES[id]
+    const size = isCardio(exercise) ? exercise.minutes + (exercise.recovery ?? 0) : 1
+    done += size * (progress[id] ?? 0)
+    total += size * exercise.sets
+  }
+  return { done, total }
+}
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null

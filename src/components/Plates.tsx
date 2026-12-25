@@ -5,7 +5,7 @@ export interface Plate {
   done: boolean
 }
 
-const HEIGHTS: Record<Load, number> = { heavy: 34, medium: 29, light: 24, lightest: 19 }
+const HEIGHTS: Record<Load, number> = { heavy: 34, medium: 29, light: 24, lightest: 19, easy: 19, hard: 34 }
 
 /** One end of a barbell with a plate per set. Finished sets are solid, the rest are outlines. */
 export function Plates({ plates }: { plates: Plate[] }) {

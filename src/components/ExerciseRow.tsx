@@ -1,15 +1,15 @@
 import type { ReactNode } from 'react'
-import { LOAD_LABELS, loadFor, restFor, type Exercise } from '../data/exercises'
+import { adviceFor, doseFor, LOAD_LABELS, loadFor, type Exercise } from '../data/exercises'
 
 interface Props {
   exercise: Exercise
   finished?: boolean
-  /** The plates shown under the sets and reps. */
+  /** The picture or buttons shown under the amount to do. */
   children: ReactNode
 }
 
 export function ExerciseRow({ exercise, finished = false, children }: Props) {
-  const [min, max] = exercise.reps
+  const { amount, unit } = doseFor(exercise)
   const load = loadFor(exercise)
   return (
     <li className="exercise">
@@ -17,16 +17,16 @@ export function ExerciseRow({ exercise, finished = false, children }: Props) {
         <h3>{exercise.name}</h3>
         {exercise.options && <p>{exercise.options}</p>}
         {finished ? (
-          <p className="finished">✓ All sets done</p>
+          <p className="finished">✓ All done</p>
         ) : (
           <p>
-            <span className={`load load-${load}`}>{LOAD_LABELS[load]}</span>, rest {restFor(exercise)}
+            <span className={`load load-${load}`}>{LOAD_LABELS[load]}</span>, {adviceFor(exercise)}
           </p>
         )}
       </div>
       <div className="exercise-side">
         <p className="dose">
-          {exercise.sets} × {min}–{max} <small>reps</small>
+          {amount} <small>{unit}</small>
         </p>
         {children}
       </div>

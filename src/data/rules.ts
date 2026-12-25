@@ -29,4 +29,10 @@ export const RULES = [
     unit: 'a little weight',
     text: 'When every set reaches the highest rep number, add a little weight and start again at the lowest.',
   },
+  {
+    title: 'Cardio',
+    figure: '150',
+    unit: 'easy minutes a week',
+    text: 'Hard minutes count double. The plan covers about 80 minutes, so add brisk walks on other days. If you do both on one day, lift first.',
+  },
 ]
