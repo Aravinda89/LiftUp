@@ -1,2 +1,12 @@
 # LiftUp
-LiftUp
+
+A web app with a four-day weekly plan, effective exercises for each muscle, and training rules. Tick off sets as you train; progress is kept in your browser and starts fresh each Monday.
+
+```
+npm install
+npm run dev
+```
+
+- `src/data/` holds the exercises, weekly plan and training rules. Edit these to change the content.
+- `src/screens/` holds one file per screen.
+- `npm run build` checks types and builds the site into `dist/`. The built page has a Content Security Policy (see `vite.config.ts`), so anything loaded from another site must be added there first.

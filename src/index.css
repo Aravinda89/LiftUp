@@ -1,0 +1,307 @@
+/* .hero is always dark, so it repeats these to work them out for its own colour scheme. */
+:root, .hero {
+  --floor: light-dark(#f1f3f7, #121419);
+  --surface: light-dark(#ffffff, #1d2027);
+  --ink: light-dark(#1a1d22, #f2f3f5);
+  --muted: light-dark(#58606c, #a6adb9);
+  --line: light-dark(#dce0e7, #333843);
+  --steel: light-dark(#7b8491, #7d8695);
+  --focus: light-dark(#1f5fbf, #7fb0f7);
+
+  /* Plate colours follow real competition plates: red is the heaviest. */
+  --heavy: light-dark(#d62839, #f0606d);
+  --medium: light-dark(#1f5fbf, #5c98f0);
+  --light: light-dark(#efb413, #f4c63d);
+  --lightest: light-dark(#23834a, #4cbb74);
+  --on-plate: light-dark(#ffffff, #121419);
+}
+
+:root {
+  color-scheme: light dark;
+  --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --radius: 0.875rem;
+  --tabs: calc(4rem + env(safe-area-inset-bottom));
+
+  font-family: 'Barlow', system-ui, sans-serif;
+  font-size: 106.25%;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--floor);
+  -webkit-text-size-adjust: 100%;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+button { padding: 0; font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+h1, h2, .brand { font-family: var(--display); font-weight: 700; line-height: 1; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 9vw, 3.5rem); }
+h2 { font-size: 1.75rem; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Header, with the navigation as a tab bar within thumb reach on phones */
+.topbar { padding: 1rem 1rem 0; }
+.brand { font-size: 1.375rem; }
+.nav {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  height: var(--tabs);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+.nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.nav a:focus-visible { outline-offset: -3px; }
+.nav a[aria-current] { color: var(--ink); }
+.nav-icon {
+  width: 1.625rem;
+  height: 1.625rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nav a[aria-current] .nav-icon { stroke: var(--heavy); }
+
+main { max-width: 70rem; margin: 0 auto; padding: 1.25rem 1rem calc(var(--tabs) + 2rem); }
+.intro { margin-top: 0.5rem; color: var(--muted); }
+
+/* Plates */
+.load-heavy { --plate: var(--heavy); --size: 2.5rem; }
+.load-medium { --plate: var(--medium); --size: 2.25rem; }
+.load-light { --plate: var(--light); --size: 2rem; --on-plate: #1a1d22; }
+.load-lightest { --plate: var(--lightest); --size: 1.75rem; }
+.plates { display: block; }
+.plates .bar { fill: var(--steel); }
+.plates .plate { fill: var(--surface); stroke: var(--steel); }
+.plates .plate.is-done { fill: var(--plate); stroke: var(--plate); }
+
+/* Load name with its plate colour */
+.load::before {
+  content: '';
+  display: inline-block;
+  width: 0.375rem;
+  height: 0.875rem;
+  margin-right: 0.375rem;
+  border-radius: 2px;
+  background: var(--plate);
+  vertical-align: -0.0625rem;
+}
+
+/* Dark panel for the day's session and the safety note */
+.hero {
+  color-scheme: dark;
+  padding: 1.25rem;
+  --panel: #22262f;
+  background: var(--panel);
+  border-radius: var(--radius);
+  color: var(--ink);
+}
+.hero > p { color: var(--muted); }
+.hero h1 { margin: 0.125rem 0 0.375rem; font-size: 2.75rem; }
+.hero .plates { width: 100%; max-height: 4.5rem; margin-top: 1.25rem; overflow: visible; }
+.hero .plates .plate { fill: var(--panel); }
+.hero .plates .plate.is-done { fill: var(--plate); }
+.hero-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; margin-top: 1rem; }
+.hero-foot button {
+  flex: none;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  background: none;
+  border: 1px solid var(--steel);
+  border-radius: 0.5rem;
+  font-weight: 600;
+}
+.hero-foot button:hover { border-color: var(--ink); }
+
+/* Weekly plan */
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.375rem; margin-bottom: 0.75rem; }
+.week button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  min-height: 4.25rem;
+  padding: 0.5rem 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.625rem;
+}
+.week button:hover { border-color: var(--steel); }
+.week button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--floor); }
+.week-day { font-family: var(--display); font-size: 1.25rem; font-weight: 600; line-height: 1.2; }
+.is-today .week-day { text-decoration: underline 3px var(--heavy); text-underline-offset: 0.1875rem; }
+.week-kind { font-size: 0.8125rem; line-height: 1.5; }
+.week progress {
+  appearance: none;
+  width: 60%;
+  height: 0.25rem;
+  margin-top: auto;
+  overflow: hidden;
+  background: var(--line);
+  border: 0;
+  border-radius: 1rem;
+}
+.week progress::-webkit-progress-bar { background: var(--line); }
+.week progress::-webkit-progress-value { background: var(--lightest); }
+.week progress::-moz-progress-bar { background: var(--lightest); }
+.plan-list { margin-top: 0.75rem; }
+
+/* Exercise lists */
+.exercises { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.exercise { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.875rem 1rem; }
+.exercise + .exercise { border-top: 1px solid var(--line); }
+.exercise-text { min-width: 0; }
+.exercise h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.25; }
+.exercise-text p { color: var(--muted); font-size: 0.9375rem; }
+.exercise-side { display: flex; flex: none; flex-direction: column; align-items: flex-end; gap: 0.375rem; }
+.exercise-side .plates { height: 2.125rem; }
+.dose {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.dose small { color: var(--muted); font-size: 1.0625rem; }
+.exercise-text .finished { color: var(--lightest); font-weight: 600; }
+
+/* Tappable plates on a bar */
+.sets { position: relative; display: flex; margin-right: -0.375rem; }
+.sets::before {
+  content: '';
+  position: absolute;
+  inset: calc(50% - 0.125rem) 0;
+  height: 0.25rem;
+  border-radius: 1rem;
+  background: var(--steel);
+}
+.sets button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.625rem;
+  height: 2.75rem;
+  background: none;
+  border: 0;
+  border-radius: 0.5rem;
+}
+.set-plate {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: var(--size);
+  background: var(--surface);
+  border: 2px solid var(--steel);
+  border-radius: 0.375rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.sets button:hover .set-plate { border-color: var(--plate); }
+.sets button[aria-pressed='true'] .set-plate { background: var(--plate); border-color: var(--plate); color: var(--on-plate); }
+
+/* Muscle filter */
+.filters {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.375rem;
+  margin: 0.75rem -1rem 0;
+  padding: 0.5rem 1rem;
+  background: var(--floor);
+}
+.filters button {
+  min-height: 2.75rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.625rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.filters button:hover { border-color: var(--steel); }
+.filters button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--floor); }
+.groups { columns: 28rem 2; column-gap: 2rem; }
+.group { break-inside: avoid; padding-top: 1.25rem; }
+.group h2 { margin-bottom: 0.625rem; }
+
+/* Training rules */
+.note { margin-top: 1rem; }
+.note p { max-width: 42rem; margin-top: 0.5rem; }
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
+.rule { padding: 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.rule h2 { font-family: inherit; font-size: 1.0625rem; font-weight: 600; }
+.rule p { margin-top: 0.375rem; color: var(--muted); }
+.rule .rule-figure { color: var(--ink); font-family: var(--display); font-size: 1.375rem; font-weight: 600; line-height: 1.1; }
+.rule-figure strong { margin-right: 0.125rem; font-size: 2.75rem; font-weight: 700; }
+.key { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0.25rem 1.25rem; margin-top: 0.75rem; font-size: 0.9375rem; }
+
+@media (max-width: 22rem) {
+  .week { gap: 0.25rem; }
+  .week-kind { font-size: 0.75rem; }
+  .filters button { font-size: 0.8125rem; }
+  .exercise { padding-inline: 0.75rem; }
+}
+
+@media (min-width: 48rem) {
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 4rem;
+    padding: 0 max(1rem, (100% - 68rem) / 2);
+    background: var(--floor);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { font-size: 1.625rem; }
+  .nav { position: static; display: flex; gap: 2rem; height: 100%; padding: 0; background: none; border: 0; }
+  .nav a { flex-direction: row; gap: 0.5rem; border-block: 4px solid transparent; font-size: 1rem; }
+  .nav a:hover { color: var(--ink); }
+  .nav a[aria-current] { border-bottom-color: var(--heavy); }
+  main { padding-block: 2rem 4rem; }
+  .filters { top: 4rem; grid-template-columns: repeat(8, 1fr); max-width: 48rem; margin-right: 0; padding-right: 0; }
+}
+
+@media (min-width: 60rem) {
+  .plan { display: grid; grid-template-columns: 25rem 1fr; align-items: start; gap: 1.5rem; }
+  .plan-side { position: sticky; top: 6rem; }
+  .plan-list { margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .set-plate { transition: background-color 150ms, border-color 150ms, scale 150ms; }
+  .sets button:active .set-plate { scale: 0.9; }
+  .hero .plate.is-done { animation: load-plate 220ms ease-out; }
+  @keyframes load-plate {
+    from { translate: 14px 0; }
+  }
+}
