@@ -2,6 +2,11 @@
   "version": "0.0.1",
   "configurations": [
     { "name": "gym-app", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 5173 },
-    { "name": "gym-app-built", "runtimeExecutable": "npm", "runtimeArgs": ["run", "preview"], "port": 4173 }
+    {
+      "name": "gym-app-built",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "preview", "--", "--base", "/LiftUp/"],
+      "port": 4173
+    }
   ]
 }

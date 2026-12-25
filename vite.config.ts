@@ -28,5 +28,7 @@ const contentSecurityPolicy: Plugin = {
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Relative links, so the build works in a subfolder such as github.io/LiftUp/.
+  base: './',
   plugins: [react(), contentSecurityPolicy],
 })
