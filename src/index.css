@@ -32,8 +32,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-body, h1, h2, h3, p, ul { margin: 0; }
-ul { padding: 0; list-style: none; }
+body, h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
 button { padding: 0; font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
@@ -175,7 +175,7 @@ main { max-width: 70rem; margin: 0 auto; padding: 1.25rem 1rem calc(var(--tabs) 
 .week progress::-webkit-progress-bar { background: var(--line); }
 .week progress::-webkit-progress-value { background: var(--lightest); }
 .week progress::-moz-progress-bar { background: var(--lightest); }
-.plan-list { margin-top: 0.75rem; }
+.plan-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; margin-top: 0.75rem; }
 
 /* Exercise lists */
 .exercises { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
@@ -197,6 +197,42 @@ main { max-width: 70rem; margin: 0 auto; padding: 1.25rem 1rem calc(var(--tabs) 
 }
 .dose small { color: var(--muted); font-size: 1.0625rem; }
 .exercise-text .finished { color: var(--lightest); font-weight: 600; }
+
+/* Warm-up and cool-down, folded away around the day's exercises */
+.routine { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.routine summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  list-style: none;
+}
+.routine summary::-webkit-details-marker { display: none; }
+.routine summary::after {
+  content: '';
+  grid-area: 1 / 2 / span 2;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin: -0.25rem 0.25rem 0;
+  border: solid var(--muted);
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+}
+.routine[open] summary::after { margin-top: 0.25rem; rotate: 225deg; }
+.routine summary:hover::after { border-color: var(--ink); }
+.routine h2 { font-family: inherit; font-size: 1.125rem; font-weight: 600; line-height: 1.25; }
+.routine summary span { color: var(--muted); font-size: 0.9375rem; }
+.routine li { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.625rem 1rem; border-top: 1px solid var(--line); }
+.step-amount { flex: none; color: var(--muted); font-size: 0.9375rem; }
+
+/* The same moves listed under each muscle */
+.prep { display: grid; gap: 0.5rem; margin-top: 0.625rem; padding: 0 1rem; font-size: 0.9375rem; }
+.prep div { display: grid; grid-template-columns: 6rem 1fr; }
+.prep dt { grid-row: 1 / span 4; font-weight: 600; }
+.prep dd { grid-column: 2; color: var(--muted); }
 
 /* Tappable plates on a bar, or round buttons for cardio */
 .sets { position: relative; display: flex; margin-right: -0.375rem; }
@@ -310,9 +346,9 @@ main { max-width: 70rem; margin: 0 auto; padding: 1.25rem 1rem calc(var(--tabs) 
   .plan-list { margin-top: 0; }
 }
 
-/* Three columns of rules: let the last card fill the row. */
-@media (min-width: 63rem) {
-  .rule:last-child { grid-column: span 2; }
+/* Two columns of rules: let the last card fill the row. */
+@media (min-width: 42rem) and (max-width: 62rem) {
+  .rule:last-child { grid-column: 1 / -1; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

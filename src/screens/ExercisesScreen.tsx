@@ -1,10 +1,23 @@
 import { useState } from 'react'
 import { ExerciseRow } from '../components/ExerciseRow'
 import { Meter } from '../components/Meter'
-import { CARDIO, KICKBOXING, liftsFor, MUSCLES } from '../data/exercises'
+import { CARDIO, KICKBOXING, liftsFor, MUSCLES, type Exercise } from '../data/exercises'
+import { STRETCHES, WARM_UPS, type Step } from '../data/routines'
 
-const GROUPS = [
-  ...MUSCLES.map((muscle) => ({ name: muscle as string, exercises: liftsFor(muscle) })),
+interface Group {
+  name: string
+  exercises: Exercise[]
+  warmUp?: Step[]
+  stretches?: Step[]
+}
+
+const GROUPS: Group[] = [
+  ...MUSCLES.map((muscle) => ({
+    name: muscle,
+    exercises: liftsFor(muscle),
+    warmUp: WARM_UPS[muscle],
+    stretches: STRETCHES[muscle],
+  })),
   { name: 'Cardio', exercises: CARDIO },
   { name: 'Kickboxing', exercises: KICKBOXING },
 ]
@@ -37,7 +50,7 @@ export function ExercisesScreen() {
         ))}
       </div>
       <div className="groups">
-        {shown.map(({ name, exercises }) => (
+        {shown.map(({ name, exercises, warmUp, stretches }) => (
           <section key={name} className="group">
             <h2>{name}</h2>
             <ul className="exercises">
@@ -47,9 +60,28 @@ export function ExercisesScreen() {
                 </ExerciseRow>
               ))}
             </ul>
+            {warmUp && stretches && (
+              <dl className="prep">
+                <Prep title="Warm up" steps={warmUp} />
+                <Prep title="Stretch after" steps={stretches} />
+              </dl>
+            )}
           </section>
         ))}
       </div>
     </>
+  )
+}
+
+function Prep({ title, steps }: { title: string; steps: Step[] }) {
+  return (
+    <div>
+      <dt>{title}</dt>
+      {steps.map(({ name, amount }) => (
+        <dd key={name}>
+          {name}, {amount}
+        </dd>
+      ))}
+    </div>
   )
 }

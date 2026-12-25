@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
 import { ExerciseRow } from '../components/ExerciseRow'
 import { Meter } from '../components/Meter'
+import { Routine } from '../components/Routine'
 import { SetButtons } from '../components/SetButtons'
 import { EXERCISES } from '../data/exercises'
 import { nextTrainingDay, WEEK, weekIndex, type Session } from '../data/plan'
 import { dateKey, loadWeek, measure, saveWeek, type DayProgress } from '../data/progress'
+import { coolDownFor, warmUpFor } from '../data/routines'
 
 /** Today's date, refreshed when someone returns to a page they left open overnight. */
 function useToday() {
@@ -125,7 +127,8 @@ function WeekView({ today }: { today: Date }) {
       </div>
 
       {session && (
-        <section className="plan-list">
+        <section key={name} className="plan-list">
+          <Routine title="Muscle warm-up" steps={warmUpFor(session)} />
           <h2 className="sr-only">Exercises</h2>
           <ul className="exercises">
             {session.exercises.map((id) => {
@@ -142,6 +145,7 @@ function WeekView({ today }: { today: Date }) {
               )
             })}
           </ul>
+          <Routine title="Cool-down stretches" steps={coolDownFor(session)} />
         </section>
       )}
     </div>

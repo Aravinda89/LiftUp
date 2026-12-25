@@ -61,7 +61,7 @@ const library = {
   kicks: { name: 'Kicks', options: 'Front and roundhouse', effort: 'hard', sets: 2, minutes: 2, recovery: 1 },
   knees: { name: 'Knee strikes', options: 'Swap sides each time', effort: 'hard', sets: 2, minutes: 2, recovery: 1 },
   combos: { name: 'Combos', options: 'Jab, cross, roundhouse', effort: 'hard', sets: 2, minutes: 2, recovery: 1 },
-  coolDown: { name: 'Cool-down', options: 'Walk, then stretch your hips', effort: 'easy', sets: 1, minutes: 5 },
+  coolDown: { name: 'Cool-down', options: 'Slow to a walk', effort: 'easy', sets: 1, minutes: 5 },
 } as const satisfies Record<string, Exercise>
 
 export type ExerciseId = keyof typeof library

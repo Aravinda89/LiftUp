@@ -1,4 +1,4 @@
-import type { ExerciseId } from './exercises'
+import type { ExerciseId, Muscle } from './exercises'
 
 export interface Session {
   name: string
@@ -7,6 +7,8 @@ export interface Session {
   focus: string
   /** Lifting is counted in sets and cardio in minutes. */
   unit: 'sets' | 'minutes'
+  /** What to warm up before and stretch after. */
+  muscles: Muscle[]
   exercises: ExerciseId[]
 }
 
@@ -16,6 +18,7 @@ const SESSIONS = {
     short: 'Upper',
     focus: 'Chest, back, shoulders, triceps and biceps',
     unit: 'sets',
+    muscles: ['Chest', 'Back', 'Shoulders', 'Triceps', 'Biceps'],
     exercises: ['benchPress', 'row', 'overheadPress', 'pullUp', 'lateralRaise', 'overheadExtension', 'inclineCurl'],
   },
   lowerA: {
@@ -23,6 +26,7 @@ const SESSIONS = {
     short: 'Lower',
     focus: 'Legs and abs',
     unit: 'sets',
+    muscles: ['Legs', 'Abs'],
     exercises: ['squat', 'romanianDeadlift', 'legCurl', 'calfRaise', 'cableCrunch'],
   },
   easyCardio: {
@@ -30,6 +34,7 @@ const SESSIONS = {
     short: 'Cardio',
     focus: 'Builds fitness and helps you recover',
     unit: 'minutes',
+    muscles: ['Legs'],
     exercises: ['steadyCardio'],
   },
   upperB: {
@@ -37,6 +42,7 @@ const SESSIONS = {
     short: 'Upper',
     focus: 'Chest, back, shoulders, triceps and biceps',
     unit: 'sets',
+    muscles: ['Chest', 'Back', 'Shoulders', 'Triceps', 'Biceps'],
     exercises: ['benchPress', 'pullUp', 'inclinePress', 'row', 'chestFly', 'rearDeltFly', 'pushdown', 'hammerCurl'],
   },
   lowerB: {
@@ -44,6 +50,7 @@ const SESSIONS = {
     short: 'Lower',
     focus: 'Legs and abs',
     unit: 'sets',
+    muscles: ['Legs', 'Abs'],
     exercises: ['squat', 'romanianDeadlift', 'legCurl', 'calfRaise', 'hangingLegRaise'],
   },
   kickboxing: {
@@ -51,6 +58,7 @@ const SESSIONS = {
     short: 'Boxing',
     focus: 'Heavy bag or shadow boxing',
     unit: 'minutes',
+    muscles: ['Legs', 'Shoulders', 'Back'],
     exercises: ['warmUp', 'punches', 'kicks', 'knees', 'combos', 'coolDown'],
   },
 } satisfies Record<string, Session>

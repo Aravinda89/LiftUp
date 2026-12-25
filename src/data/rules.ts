@@ -1,5 +1,11 @@
 export const RULES = [
   {
+    title: 'Warm-up',
+    figure: '10',
+    unit: 'minutes before lifting',
+    text: 'Get warm, loosen each muscle, then do two lighter sets of your first lift. Save held stretches for after training. They help you stay flexible but won’t prevent soreness.',
+  },
+  {
     title: 'Weekly sets',
     figure: '10–20',
     unit: 'hard sets per muscle',
