@@ -10,8 +10,8 @@ export function RulesScreen() {
         <p>New to lifting? Do 2 sets of each exercise and learn the form first.</p>
         <p>
           Swap any exercise that hurts. If you have an injury or a health condition, check with a
-          professional before lifting heavy or doing hard intervals. Stop and get medical help if you
-          have chest pain or feel faint.
+          professional before heavy lifting, hard cardio or kickboxing. Stop and get medical help if
+          you have chest pain or feel faint.
         </p>
       </aside>
       <div className="rules">

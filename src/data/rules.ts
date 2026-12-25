@@ -35,4 +35,10 @@ export const RULES = [
     unit: 'easy minutes a week',
     text: 'Hard minutes count double. The plan covers about 80 minutes, so add brisk walks on other days. If you do both on one day, lift first.',
   },
+  {
+    title: 'Kickboxing',
+    figure: '2',
+    unit: 'hard minutes, then 1 easy',
+    text: 'Start by shadow boxing. On a bag, wear hand wraps and gloves. Keep your hands up, and turn your standing foot as you do a roundhouse kick to protect your knee.',
+  },
 ]

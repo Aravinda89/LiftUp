@@ -1,13 +1,20 @@
 import { useState } from 'react'
 import { ExerciseRow } from '../components/ExerciseRow'
 import { Meter } from '../components/Meter'
-import { CARDIO, liftsFor, MUSCLES } from '../data/exercises'
+import { CARDIO, KICKBOXING, liftsFor, MUSCLES } from '../data/exercises'
 
 const GROUPS = [
   ...MUSCLES.map((muscle) => ({ name: muscle as string, exercises: liftsFor(muscle) })),
   { name: 'Cardio', exercises: CARDIO },
+  { name: 'Kickboxing', exercises: KICKBOXING },
 ]
 const FILTERS = ['All', ...GROUPS.map(({ name }) => name)]
+
+const LIFTING_INTRO = 'One plate for each set. Bigger plates mean heavier weights.'
+const INTROS: Record<string, string> = {
+  Cardio: 'Pick whichever you enjoy. Taller peaks mean harder effort.',
+  Kickboxing: 'Use a heavy bag or shadow box. One peak for each round.',
+}
 
 export function ExercisesScreen() {
   const [filter, setFilter] = useState('All')
@@ -21,12 +28,8 @@ export function ExercisesScreen() {
   return (
     <>
       <h1>Exercises</h1>
-      <p className="intro">
-        {filter === 'Cardio'
-          ? 'Pick whichever you enjoy. Taller peaks mean harder effort.'
-          : 'One plate for each set. Bigger plates mean heavier weights.'}
-      </p>
-      <div className="filters" role="group" aria-label="Filter by muscle or cardio">
+      <p className="intro">{INTROS[filter] ?? LIFTING_INTRO}</p>
+      <div className="filters" role="group" aria-label="Filter by muscle or activity">
         {FILTERS.map((name) => (
           <button key={name} type="button" aria-pressed={filter === name} onClick={() => choose(name)}>
             {name}

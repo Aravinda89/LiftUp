@@ -2,7 +2,7 @@
 
 **Live app:** https://aravinda89.github.io/LiftUp/
 
-A web app with a weekly plan (four lifting days, two cardio days), effective exercises for each muscle, and training rules. Tick off sets and cardio minutes as you train; progress is kept in your browser and starts fresh each Monday.
+A web app with a weekly plan (four lifting days, one cardio day, one kickboxing day), effective exercises for each muscle, and training rules. Tick off sets, minutes and rounds as you train; progress is kept in your browser and starts fresh each Monday.
 
 ```
 npm install

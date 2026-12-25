@@ -55,9 +55,13 @@ const library = {
   hangingLegRaise: { name: 'Hanging leg raise', muscle: 'Abs', sets: 3, reps: [8, 15] },
 
   steadyCardio: { name: 'Steady cardio', options: 'Walk, cycle, row or run', effort: 'easy', sets: 3, minutes: 15 },
-  warmUp: { name: 'Warm-up', options: 'Build up slowly', effort: 'easy', sets: 1, minutes: 5 },
-  intervals: { name: 'Intervals', options: 'Bike, rower or hill', effort: 'hard', sets: 8, minutes: 1, recovery: 2 },
-  coolDown: { name: 'Cool-down', options: 'Slow to a walk', effort: 'easy', sets: 1, minutes: 5 },
+
+  warmUp: { name: 'Warm-up', options: 'Skipping or light footwork', effort: 'easy', sets: 1, minutes: 5 },
+  punches: { name: 'Punches', options: 'Jab, cross, hook', effort: 'hard', sets: 2, minutes: 2, recovery: 1 },
+  kicks: { name: 'Kicks', options: 'Front and roundhouse', effort: 'hard', sets: 2, minutes: 2, recovery: 1 },
+  knees: { name: 'Knee strikes', options: 'Swap sides each time', effort: 'hard', sets: 2, minutes: 2, recovery: 1 },
+  combos: { name: 'Combos', options: 'Jab, cross, roundhouse', effort: 'hard', sets: 2, minutes: 2, recovery: 1 },
+  coolDown: { name: 'Cool-down', options: 'Walk, then stretch your hips', effort: 'easy', sets: 1, minutes: 5 },
 } as const satisfies Record<string, Exercise>
 
 export type ExerciseId = keyof typeof library
@@ -67,13 +71,15 @@ export const EXERCISES: Record<ExerciseId, Exercise> = library
 export const liftsFor = (muscle: Muscle): Exercise[] =>
   Object.values(EXERCISES).filter((exercise) => !isCardio(exercise) && exercise.muscle === muscle)
 
-/** Ways to do the cardio in the weekly plan. */
+export const KICKBOXING: Exercise[] = [library.punches, library.kicks, library.knees, library.combos]
+
+/** Ways to do steady cardio, plus intervals as another hard option. */
 export const CARDIO: Exercise[] = [
   { name: 'Incline walk', options: 'Treadmill or hills', effort: 'easy', sets: 3, minutes: 15 },
   { name: 'Cycling', options: 'Outdoors or a gym bike', effort: 'easy', sets: 3, minutes: 15 },
   { name: 'Rowing', options: 'Works your whole body', effort: 'easy', sets: 2, minutes: 15 },
   { name: 'Running', options: 'Build up from walking', effort: 'easy', sets: 2, minutes: 15 },
-  library.intervals,
+  { name: 'Intervals', options: 'Bike, rower or hill', effort: 'hard', sets: 8, minutes: 1, recovery: 2 },
 ]
 
 export const LOAD_LABELS = {

@@ -46,12 +46,12 @@ const SESSIONS = {
     unit: 'sets',
     exercises: ['squat', 'romanianDeadlift', 'legCurl', 'calfRaise', 'hangingLegRaise'],
   },
-  intervals: {
-    name: 'Interval cardio',
-    short: 'Cardio',
-    focus: 'Short hard efforts with easy breaks',
+  kickboxing: {
+    name: 'Kickboxing',
+    short: 'Boxing',
+    focus: 'Heavy bag or shadow boxing',
     unit: 'minutes',
-    exercises: ['warmUp', 'intervals', 'coolDown'],
+    exercises: ['warmUp', 'punches', 'kicks', 'knees', 'combos', 'coolDown'],
   },
 } satisfies Record<string, Session>
 
@@ -66,7 +66,7 @@ export const WEEK: Day[] = [
   { name: 'Wednesday', session: SESSIONS.easyCardio },
   { name: 'Thursday', session: SESSIONS.upperB },
   { name: 'Friday', session: SESSIONS.lowerB },
-  { name: 'Saturday', session: SESSIONS.intervals },
+  { name: 'Saturday', session: SESSIONS.kickboxing },
   { name: 'Sunday' },
 ]
 
